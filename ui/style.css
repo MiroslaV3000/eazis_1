@@ -1,0 +1,370 @@
+/* style.css */
+
+/* --- Базовые стили и переменные --- */
+:root {
+    --primary-color: #007bff; /* Яркий синий для кнопок и ссылок */
+    --secondary-color: #6c757d; /* Серый для второстепенных элементов */
+    --accent-color: #28a745; /* Зеленый для кнопки "Оценка" */
+    --bg-color-light: #f8f9fa; /* Светлый фон */
+    --bg-color-medium: #e9ecef; /* Нейтральный фон для выделений */
+    --text-color-dark: #343a40; /* Темный текст */
+    --text-color-medium: #6c757d; /* Средний текст */
+    --border-color: #dee2e6; /* Легкая граница */
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08); /* Легкая тень */
+    --shadow-medium: 0 6px 18px rgba(0, 0, 0, 0.12); /* Средняя тень */
+    --border-radius: 8px; /* Скругление углов */
+    --font-family: 'Inter', sans-serif, system-ui; /* Современный шрифт */
+}
+
+/* Ссылка на Google Fonts для 'Inter' */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color-light);
+    color: var(--text-color-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px; /* Увеличим отступы */
+}
+
+/* --- Шапка и Навигация --- */
+.header {
+    background-color: white; /* Белая шапка */
+    color: var(--text-color-dark);
+    padding: 15px 0;
+    box-shadow: var(--shadow-light); /* Легкая тень */
+    margin-bottom: 30px; /* Отступ от контента */
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2em; /* Более крупный заголовок */
+    font-weight: 700;
+    color: var(--primary-color); /* Акцентный цвет для заголовка */
+}
+
+.nav-button {
+    background-color: var(--accent-color); /* Зеленый для главной кнопки навигации */
+    color: white;
+    border: none;
+    padding: 12px 25px; /* Увеличим отступы */
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(40, 167, 69, 0.3); /* Тень для кнопки */
+}
+
+.nav-button:hover {
+    background-color: #218838;
+    transform: translateY(-2px); /* Легкий эффект при наведении */
+}
+
+/* Стили для навигации в секции оценки */
+.evaluation-nav {
+    margin-bottom: 25px;
+}
+
+/* Стили для дополнительной (вторичной) кнопки */
+.secondary-button {
+    background-color: var(--secondary-color); /* Серый цвет */
+    box-shadow: 0 2px 6px rgba(108, 117, 125, 0.2);
+}
+
+.secondary-button:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* --- Форма Поиска --- */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Увеличим отступы */
+    padding: 30px; /* Добавим внутренние отступы */
+    align-items: center;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    margin-bottom: 30px;
+}
+
+#query-input {
+    flex-grow: 1;
+    padding: 14px 18px; /* Увеличим отступы */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1.1em;
+    min-width: 250px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#query-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.search-options {
+    display: flex;
+    gap: 20px; /* Увеличим отступы */
+    align-items: center;
+    color: var(--text-color-medium);
+}
+
+.search-options label {
+    font-weight: 500;
+}
+
+.search-form button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 30px; /* Увеличим отступы */
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.search-form button[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.search-options input[type="number"] {
+    width: 70px; /* Немного шире */
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-size: 1em;
+}
+
+/* --- Заголовки разделов --- */
+h2 {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--text-color-dark);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h4 {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--text-color-dark);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* --- Результаты Поиска --- */
+.results-container {
+    padding-top: 10px;
+}
+
+.result-item {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px; /* Увеличим отступы */
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.2s ease;
+}
+
+.result-item:hover {
+    transform: translateY(-5px); /* Легкий эффект при наведении */
+    box-shadow: var(--shadow-medium);
+}
+
+.result-item h3 {
+    margin-top: 0;
+    font-size: 1.6em;
+    margin-bottom: 8px;
+}
+
+.result-item h3 a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.result-item h3 a:hover {
+    text-decoration: underline;
+}
+
+.snippet {
+    color: var(--text-color-medium);
+    margin: 10px 0 15px 0;
+    font-size: 1em;
+}
+
+.meta-info {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-top: 10px;
+    border-top: 1px dashed var(--bg-color-medium); /* Разделитель */
+    padding-top: 10px;
+}
+
+.match-list {
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.match-tag {
+    display: inline-block;
+    background-color: var(--bg-color-medium);
+    color: var(--text-color-dark);
+    padding: 6px 12px; /* Увеличим отступы */
+    border-radius: var(--border-radius);
+    margin-right: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.85em;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Таблицы для Оценки Качества --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background-color: white;
+    box-shadow: var(--shadow-light);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Для корректного отображения скругленных углов */
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 14px 18px; /* Увеличим отступы */
+    text-align: left;
+    font-size: 0.95em;
+}
+
+th {
+    background-color: var(--bg-color-medium);
+    font-weight: 600;
+    color: var(--text-color-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #fcfdfe; /* Чуть более светлый для чередования */
+}
+
+/* --- Секция Графиков --- */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Немного шире для графиков */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.chart-container {
+    background-color: white;
+    padding: 25px; /* Увеличим отступы */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 992px) {
+    .charts-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.6em;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .search-options {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .search-options input[type="number"] {
+        width: 100%; /* Занимают всю ширину */
+        max-width: 120px; /* Но не слишком широкие */
+        margin: 0 auto;
+    }
+
+    .search-form button[type="submit"] {
+        width: 100%;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    h2 {
+        font-size: 1.7em;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .result-item h3 {
+        font-size: 1.4em;
+    }
+
+    th, td {
+        padding: 10px 12px;
+        font-size: 0.85em;
+    }
+}
